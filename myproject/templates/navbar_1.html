@@ -1,0 +1,59 @@
+{% comment %} def show_data(request,id):
+    
+    products=product_model.objects.get(id=id)
+    products_all=product_model.objects.all()
+
+    cat_info = products.cat
+    productinfo=product_model.objects.filter(id=id)
+
+    products_info=product_model.objects.filter(cat=cat_info)
+
+    
+
+    rate_list=[]
+    rate1=product_rating.objects.all()
+
+
+
+    review_list=[]
+    reviews=product_rating.objects.all()
+
+    for i in reviews:
+        if i.product.id==id:
+            review_list.append([i.user,i.rating,i.info])
+
+
+    for i in rate1:
+        if id == i.product.id:
+            rate_list.append(i.rating)
+            avrage=sum(rate_list)/len(rate_list)
+    else:
+        avrage=0
+
+
+    
+   
+
+    context={'product':productinfo,"categories":products_info, "products_all":products_all,'rate':avrage,'products':productinfo,'review':review_list,}
+
+    return render(request, "show_product.html",context)
+
+
+def rating(request,id):
+  prod=product_model.objects.get(id=id)
+
+
+
+
+
+
+  if request.method=="POST":
+      rating=request.POST['stars']
+      info=request.POST['info']
+
+      obj=product_rating.objects.create(user=request.user,product=prod,info=info,rating=rating)
+      obj.save()
+      return redirect('home')
+      
+      
+  return render(request,'show_product.html',) {% endcomment %}
